@@ -1,26 +1,22 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import testRoutes from "./routes/test.routes.js";
+
 
 const app = express();
 
-// Security headers
 app.use(helmet());
 
-// CORS configuration
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
   })
 );
 
-// Parse incoming JSON data
 app.use(express.json());
-
-// Parse URL-encoded form data
 app.use(express.urlencoded({ extended: true }));
 
-// Root API
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -28,7 +24,6 @@ app.get("/", (req, res) => {
   });
 });
 
-// Health check API
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -37,7 +32,16 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Handle unknown routes
+
+
+app.use("/api/auth", authRoutes);
+
+
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
+// 404 fallback
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -46,3 +50,5 @@ app.use((req, res) => {
 });
 
 export default app;
+
+
